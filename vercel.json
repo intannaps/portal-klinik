@@ -4,15 +4,15 @@
     "buildCommand": "npm run build",
     "outputDirectory": "public",
     "functions": {
-        "api/index.php": {
+        "public/index.php": {
             "runtime": "vercel-php@0.9.0",
             "maxDuration": 60
         }
     },
     "rewrites": [
         {
-            "source": "/((?!build/|favicon.ico|robots.txt|api/).*)",
-            "destination": "/api/index.php"
+            "source": "/((?!build/|favicon.ico|robots.txt).*)",
+            "destination": "/public/index.php"
         }
     ],
     "env": {
