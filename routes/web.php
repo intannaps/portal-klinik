@@ -7,6 +7,14 @@ use App\Http\Controllers\PracticeSiteController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StudyProgramController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\FacilityController as AdminFacilityController;
+use App\Http\Controllers\Admin\HeroSlideController;
+use App\Http\Controllers\Admin\PageController;
+use App\Http\Controllers\Admin\PostController as AdminPostController;
+use App\Http\Controllers\Admin\PracticeSiteController as AdminPracticeSiteController;
+use App\Http\Controllers\Admin\SiteLinkController;
+use App\Http\Controllers\Admin\StudyProgramController as AdminStudyProgramController;
+use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use Illuminate\Support\Facades\Route;
@@ -19,7 +27,15 @@ Route::post('/logout', [LoginController::class, 'destroy'])->name('logout')->mid
 
 Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('/', DashboardController::class)->name('dashboard')->middleware('role:admin,editor');
-    Route::get('/pengguna', [UserController::class, 'index'])->name('pengguna.index');
+    Route::resource('berita', AdminPostController::class)->parameters(['berita' => 'post'])->except('show');
+    Route::resource('pengguna', UserController::class)->parameters(['pengguna' => 'user'])->except('show');
+    Route::resource('halaman', PageController::class)->parameters(['halaman' => 'page'])->except('show');
+    Route::resource('slide-hero', HeroSlideController::class)->parameters(['slide-hero' => 'hero_slide'])->except('show');
+    Route::resource('program-studi', AdminStudyProgramController::class)->parameters(['program-studi' => 'study_program'])->except('show');
+    Route::resource('lahan-praktik', AdminPracticeSiteController::class)->parameters(['lahan-praktik' => 'practice_site'])->except('show');
+    Route::resource('fasilitas', AdminFacilityController::class)->parameters(['fasilitas' => 'facility'])->except('show');
+    Route::resource('testimoni', TestimonialController::class)->parameters(['testimoni' => 'testimonial'])->except('show');
+    Route::resource('tautan', SiteLinkController::class)->parameters(['tautan' => 'site_link'])->except('show');
 });
 
 Route::get('/', HomeController::class)->name('home');

@@ -30,10 +30,10 @@
         <nav aria-label="Tautan sistem informasi">
             <h2 class="font-display text-sm font-bold tracking-wide text-on-surface uppercase">Tautan Sistem Informasi</h2>
             <ul class="mt-4 space-y-2.5 text-sm text-on-surface-variant">
-                @foreach (['SIAKAD Kampus', 'PMB Online', 'E-Learning LMS', 'Perpustakaan Digital', 'Repository Ilmiah'] as $label)
+                @foreach ($siteLinks ?? [] as $link)
                     <li>
-                        <a class="inline-flex items-center gap-1 hover:text-primary" href="#" target="_blank" rel="noopener">
-                            {{ $label }}
+                        <a class="inline-flex items-center gap-1 hover:text-primary" href="{{ $link->url }}" target="_blank" rel="noopener">
+                            {{ $link->label }}
                             <span class="material-symbols-outlined text-sm" aria-hidden="true">open_in_new</span>
                         </a>
                     </li>

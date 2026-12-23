@@ -2,51 +2,54 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Concerns\ProvidesPublicData;
+use App\Http\Controllers\Concerns\PresentsPublicContent;
+use App\Models\PracticeSite;
+use App\Models\StudyProgram;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
 class PracticeSiteController extends Controller
 {
-    use ProvidesPublicData;
+    use PresentsPublicContent;
 
     public function index(Request $request): View
     {
-        $programs = $this->studyPrograms();
         $selected = (string) $request->query('prodi', 'semua');
         $search = trim((string) $request->query('cari', ''));
 
-        $sites = collect($this->sitesWithPrograms($this->practiceSites(), $programs))
-            ->filter(fn ($site) => $selected === 'semua' || in_array($selected, $site['programs'], true))
-            ->filter(fn ($site) => $search === '' || stripos($site['name'].' '.$site['city'].' '.$site['category'], $search) !== false)
-            ->values();
+        $sites = PracticeSite::active()->ordered()->with('studyPrograms')
+            ->when($selected !== 'semua', fn ($q) => $q->whereHas('studyPrograms', fn ($w) => $w->where('study_programs.slug', $selected)))
+            ->when($search !== '', fn ($q) => $q->where(fn ($w) => $w->whereLike('name', "%{$search}%")->orWhereLike('city', "%{$search}%")->orWhereLike('category', "%{$search}%")))
+            ->get()
+            ->map(fn (PracticeSite $site) => $this->presentedSite($site))
+            ->all();
 
         return view('lahan-praktik.index', [
-            'sites' => $sites->all(),
-            'programs' => $programs,
+            'sites' => $sites,
+            'programs' => StudyProgram::active()->ordered()->get(),
             'selectedProgram' => $selected,
             'search' => $search,
-            'totalSites' => count($this->practiceSites()),
+            'totalSites' => PracticeSite::active()->count(),
         ]);
     }
 
     public function show(string $slug): View
     {
-        $programs = $this->studyPrograms();
-        $sites = $this->sitesWithPrograms($this->practiceSites(), $programs);
-        $site = collect($sites)->firstWhere('slug', $slug);
+        $site = PracticeSite::active()->with('studyPrograms')->where('slug', $slug)->first();
         abort_if($site === null, 404);
 
-        $related = collect($sites)
+        $programIds = $site->studyPrograms->pluck('id');
+
+        $relatedSites = PracticeSite::active()->ordered()->with('studyPrograms')
             ->where('slug', '!=', $slug)
-            ->filter(fn ($item) => array_intersect($item['programs'], $site['programs']) !== [])
-            ->take(3)
-            ->values()
+            ->whereHas('studyPrograms', fn ($q) => $q->whereIn('study_programs.id', $programIds))
+            ->take(3)->get()
+            ->map(fn (PracticeSite $item) => $this->presentedSite($item))
             ->all();
 
         return view('lahan-praktik.show', [
-            'site' => $site,
-            'relatedSites' => $related,
+            'site' => $this->presentedSite($site),
+            'relatedSites' => $relatedSites,
         ]);
     }
 }

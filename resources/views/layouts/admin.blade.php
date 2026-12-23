@@ -44,11 +44,24 @@
                 <a href="{{ route('admin.dashboard') }}" @class(['flex items-center gap-2 rounded px-3 py-2.5 text-sm font-semibold whitespace-nowrap', 'bg-primary text-on-primary' => request()->routeIs('admin.dashboard'), 'bg-surface-lowest border border-outline-variant text-on-surface-variant hover:text-primary' => ! request()->routeIs('admin.dashboard')])>
                     <span class="material-symbols-outlined text-base" aria-hidden="true">dashboard</span> Dashboard
                 </a>
-                @yield('admin-menu')
+                <a href="{{ route('admin.berita.index') }}" @class(['flex items-center gap-2 rounded px-3 py-2.5 text-sm font-semibold whitespace-nowrap', 'bg-primary text-on-primary' => request()->routeIs('admin.berita.*'), 'bg-surface-lowest border border-outline-variant text-on-surface-variant hover:text-primary' => ! request()->routeIs('admin.berita.*')])>
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">newspaper</span> Berita & Pengumuman
+                </a>
                 @if (auth()->user()?->isAdmin())
-                    <a href="{{ route('admin.pengguna.index') }}" @class(['flex items-center gap-2 rounded px-3 py-2.5 text-sm font-semibold whitespace-nowrap', 'bg-primary text-on-primary' => request()->routeIs('admin.pengguna.*'), 'bg-surface-lowest border border-outline-variant text-on-surface-variant hover:text-primary' => ! request()->routeIs('admin.pengguna.*')])>
-                        <span class="material-symbols-outlined text-base" aria-hidden="true">group</span> Pengguna
-                    </a>
+                    @foreach ([
+                        ['admin.slide-hero.index', 'slideshow', 'Hero Slider', 'admin.slide-hero.*'],
+                        ['admin.halaman.index', 'description', 'Sambutan & Visi Misi', 'admin.halaman.*'],
+                        ['admin.program-studi.index', 'school', 'Program Studi', 'admin.program-studi.*'],
+                        ['admin.lahan-praktik.index', 'local_hospital', 'Lahan Praktik', 'admin.lahan-praktik.*'],
+                        ['admin.fasilitas.index', 'apartment', 'Fasilitas', 'admin.fasilitas.*'],
+                        ['admin.testimoni.index', 'format_quote', 'Testimoni', 'admin.testimoni.*'],
+                        ['admin.tautan.index', 'link', 'Tautan', 'admin.tautan.*'],
+                        ['admin.pengguna.index', 'group', 'Pengguna', 'admin.pengguna.*'],
+                    ] as [$route, $icon, $label, $pattern])
+                        <a href="{{ route($route) }}" @class(['flex items-center gap-2 rounded px-3 py-2.5 text-sm font-semibold whitespace-nowrap', 'bg-primary text-on-primary' => request()->routeIs($pattern), 'bg-surface-lowest border border-outline-variant text-on-surface-variant hover:text-primary' => ! request()->routeIs($pattern)])>
+                            <span class="material-symbols-outlined text-base" aria-hidden="true">{{ $icon }}</span> {{ $label }}
+                        </a>
+                    @endforeach
                 @endif
             </nav>
         </aside>

@@ -2,26 +2,37 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Concerns\ProvidesPublicData;
+use App\Http\Controllers\Concerns\PresentsPublicContent;
+use App\Models\Post;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
 class NewsController extends Controller
 {
-    use ProvidesPublicData;
+    use PresentsPublicContent;
 
     public function index(Request $request): View
     {
         $search = trim((string) $request->query('cari', ''));
         $category = (string) $request->query('kategori', 'semua');
 
-        $posts = collect($this->posts())
-            ->filter(fn ($post) => $category === 'semua' || $post['category_slug'] === $category)
-            ->filter(fn ($post) => $search === '' || stripos($post['title'].' '.$post['excerpt'], $search) !== false)
-            ->values();
+        $categoryMap = [
+            'berita' => 'Berita Kampus',
+            'pengumuman' => 'Pengumuman Resmi',
+            'praktik-klinik' => 'Praktik Klinik',
+        ];
+
+        $posts = Post::published()->with('author')
+            ->when($category === 'pengumuman', fn ($q) => $q->ofType('pengumuman'))
+            ->when(isset($categoryMap[$category]) && $category !== 'pengumuman', fn ($q) => $q->where('category', $categoryMap[$category]))
+            ->when($search !== '', fn ($q) => $q->where(fn ($w) => $w->whereLike('title', "%{$search}%")->orWhereLike('excerpt', "%{$search}%")))
+            ->orderByDesc('published_at')->orderByDesc('created_at')
+            ->get()
+            ->map(fn (Post $post) => $this->presentedPost($post))
+            ->all();
 
         return view('berita.index', [
-            'posts' => $posts->all(),
+            'posts' => $posts,
             'search' => $search,
             'category' => $category,
             'categories' => [
@@ -35,19 +46,31 @@ class NewsController extends Controller
 
     public function show(string $slug): View
     {
-        $post = collect($this->posts())->firstWhere('slug', $slug);
+        $post = Post::published()->with('author')->where('slug', $slug)->first();
         abort_if($post === null, 404);
 
-        $related = collect($this->posts())
+        $relatedPosts = Post::published()->with('author')
             ->where('slug', '!=', $slug)
-            ->sortByDesc(fn ($item) => $item['category_slug'] === $post['category_slug'] ? 1 : 0)
-            ->take(3)
-            ->values()
+            ->where('category', $post->category)
+            ->orderByDesc('published_at')->orderByDesc('created_at')
+            ->take(3)->get()
+            ->map(fn (Post $item) => $this->presentedPost($item))
             ->all();
 
+        if (count($relatedPosts) < 3) {
+            $relatedPosts = Post::published()->with('author')
+                ->where('slug', '!=', $slug)
+                ->when($relatedPosts, fn ($q) => $q->whereNotIn('slug', array_column($relatedPosts, 'slug')))
+                ->orderByDesc('published_at')->orderByDesc('created_at')
+                ->take(3 - count($relatedPosts))->get()
+                ->map(fn (Post $item) => $this->presentedPost($item))
+                ->all() + $relatedPosts;
+            $relatedPosts = array_values($relatedPosts);
+        }
+
         return view('berita.show', [
-            'post' => $post,
-            'relatedPosts' => $related,
+            'post' => $this->presentedPost($post),
+            'relatedPosts' => $relatedPosts,
         ]);
     }
 }

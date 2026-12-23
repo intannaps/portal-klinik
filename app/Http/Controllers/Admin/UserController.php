@@ -2,28 +2,52 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\UserRequest;
 use App\Models\User;
-use Illuminate\Http\Request;
-use Illuminate\View\View;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Http\FormRequest;
 
-class UserController extends Controller
+class UserController extends CrudController
 {
-    public function index(Request $request): View
+    protected string $modelClass = User::class;
+
+    protected string $routeName = 'admin.pengguna';
+
+    protected string $title = 'Pengguna';
+
+    protected array $searchColumns = ['name', 'email'];
+
+    protected array $columns = [
+        ['key' => 'name', 'label' => 'Nama'],
+        ['key' => 'email', 'label' => 'Email'],
+        ['key' => 'role', 'label' => 'Role'],
+    ];
+
+    protected array $fields = [
+        ['name' => 'name', 'label' => 'Nama'],
+        ['name' => 'email', 'label' => 'Email', 'type' => 'email'],
+        ['name' => 'role', 'label' => 'Role', 'type' => 'select', 'options' => ['admin' => 'Admin', 'editor' => 'Editor']],
+        ['name' => 'password', 'label' => 'Kata Sandi (kosongkan jika tidak diganti)', 'type' => 'password'],
+    ];
+
+    protected function prepareData(FormRequest $request, ?Model $model = null): array
     {
-        $this->authorize('viewAny', User::class);
+        $data = parent::prepareData($request, $model);
 
-        $search = trim((string) $request->query('cari', ''));
+        if (empty($data['password'])) {
+            unset($data['password']);
+        }
 
-        $users = User::query()
-            ->when($search !== '', fn ($q) => $q->whereLike('name', "%{$search}%")->orWhereLike('email', "%{$search}%"))
-            ->orderBy('name')
-            ->paginate(10)
-            ->withQueryString();
+        return $data;
+    }
 
-        return view('admin.pengguna.index', [
-            'users' => $users,
-            'search' => $search,
-        ]);
+    public function store(UserRequest $request): \Illuminate\Http\RedirectResponse
+    {
+        return $this->performStore($request);
+    }
+
+    public function update(UserRequest $request, string $id): \Illuminate\Http\RedirectResponse
+    {
+        return $this->performUpdate($request, $id);
     }
 }

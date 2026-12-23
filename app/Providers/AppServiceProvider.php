@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
+use App\Models\SiteLink;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -22,5 +24,13 @@ class AppServiceProvider extends ServiceProvider
     {
         // Index pada MySQL/MariaDB lama terbatas 767 byte (utf8mb4).
         Schema::defaultStringLength(191);
+
+        View::composer('components.footer', function ($view) {
+            try {
+                $view->with('siteLinks', SiteLink::active()->ordered()->get());
+            } catch (\Throwable) {
+                $view->with('siteLinks', collect());
+            }
+        });
     }
 }
