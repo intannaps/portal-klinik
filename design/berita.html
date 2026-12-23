@@ -1,0 +1,504 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berita &amp; Pencarian — Portal Institusi STIKes Harmoni Medika</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold-container': '#FDE68A',
+        'on-gold-container': '#422006',
+        'light-primary': '#970046',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#BE185D',
+        'light-on-primary-container': '#FFD5DD',
+        'light-secondary': '#9B3F5B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE8FAC',
+        'light-on-secondary-container': '#782440',
+        'light-tertiary': '#005824',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#007331',
+        'light-on-tertiary-container': '#95F5A3',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#26181B',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#EED4D8',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0F2',
+        'light-surface-container': '#FFE8EC',
+        'light-surface-container-high': '#FCE2E6',
+        'light-surface-container-highest': '#F7DCE0',
+        'light-on-surface': '#26181B',
+        'light-surface-variant': '#FEDAE0',
+        'light-on-surface-variant': '#594046',
+        'light-outline': '#8D7075',
+        'light-outline-variant': '#E0BEC4',
+        'light-inverse-surface': '#3C2C30',
+        'light-inverse-on-surface': '#FFECEF',
+        'light-inverse-primary': '#FFB1C3',
+        'dark-primary': '#FFB1C3',
+        'dark-on-primary': '#66002D',
+        'dark-primary-container': '#BE185D',
+        'dark-on-primary-container': '#FFD5DD',
+        'dark-secondary': '#FFB1C3',
+        'dark-on-secondary': '#5F102E',
+        'dark-secondary-container': '#7D2844',
+        'dark-on-secondary-container': '#FF96B1',
+        'dark-tertiary': '#7CDB8C',
+        'dark-on-tertiary': '#003915',
+        'dark-tertiary-container': '#007331',
+        'dark-on-tertiary-container': '#95F5A3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1D1013',
+        'dark-on-background': '#F7DCE0',
+        'dark-surface': '#1D1013',
+        'dark-surface-dim': '#1D1013',
+        'dark-surface-bright': '#463538',
+        'dark-surface-container-lowest': '#170A0E',
+        'dark-surface-container-low': '#26181B',
+        'dark-surface-container': '#2A1C1F',
+        'dark-surface-container-high': '#352629',
+        'dark-surface-container-highest': '#413034',
+        'dark-on-surface': '#F7DCE0',
+        'dark-surface-variant': '#594046',
+        'dark-on-surface-variant': '#E0BEC4',
+        'dark-outline': '#A8898F',
+        'dark-outline-variant': '#594046',
+        'dark-inverse-surface': '#F7DCE0',
+        'dark-inverse-on-surface': '#3C2C30',
+        'dark-inverse-primary': '#B81059',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Navigation Bar (Shell Parity) -->
+  <header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../beranda-portal/BerandaPortal.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+        <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_hospital</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-light-primary leading-none" data-design-text-token="title-md">STIKes Harmoni Medika</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant mt-0.5" data-design-text-token="mono-sm">PORTAL INSTITUSI RESMI</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="../beranda-portal/BerandaPortal.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Beranda</a>
+        <a href="../lahan-praktik/LahanPraktikProdi.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Lahan Praktik</a>
+        <a href="#daftar-berita" class="font-label text-label-lg text-light-primary border-b-2 border-light-secondary py-1" data-design-text-token="label-lg">Berita &amp; Pengumuman</a>
+        <a href="../beranda-portal/BerandaPortal.html#sambutan" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Visi &amp; Misi</a>
+        <a href="../lahan-praktik/LahanPraktikProdi.html#prodi" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Program Studi</a>
+        <a href="../lahan-praktik/LahanPraktikProdi.html#fasilitas" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Fasilitas</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../admin-login/LoginAdmin.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-4 py-2 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+          <span data-design-text-token="label-lg">Portal Admin</span>
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu navigasi" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" hidden class="lg:hidden bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-md py-gutter-md">
+      <nav aria-label="Navigasi Seluler" class="flex flex-col gap-gutter-sm">
+        <a href="../beranda-portal/BerandaPortal.html" class="px-3 py-2 rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Beranda</a>
+        <a href="../lahan-praktik/LahanPraktikProdi.html" class="px-3 py-2 rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Lahan Praktik Klinik</a>
+        <a href="#daftar-berita" class="px-3 py-2 rounded bg-light-surface-container-low font-label text-label-lg text-light-primary">Berita &amp; Pengumuman</a>
+        <a href="../admin-login/LoginAdmin.html" class="mt-2 px-3 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg text-center">Portal Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="daftar-berita" class="flex-1 py-8 lg:py-12 max-w-7xl mx-auto w-full px-gutter-md lg:px-page-margin">
+
+    <!-- Page Header & Search -->
+    <div class="flex flex-col gap-gutter-md pb-gutter-lg border-b border-light-outline-variant mb-gutter-xl">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+        <div>
+          <span class="font-mono text-mono-sm text-light-secondary uppercase tracking-wider" data-design-text-token="mono-sm">ARSIP PUBLIK · BERITA &amp; PENGUMUMAN</span>
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface mt-1" data-design-text-token="headline-lg">
+            Berita Kampus &amp; Pengumuman Resmi
+          </h1>
+        </div>
+        <div class="w-full lg:w-96">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+            <span class="sr-only">Cari berita atau pengumuman</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-light-on-surface-variant absolute left-3 pointer-events-none text-title-lg" aria-hidden="true">search</span>
+              <input id="news-search" type="search" placeholder="Cari judul, topik, atau penulis..." class="w-full pl-10 pr-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div role="tablist" aria-label="Kategori Konten" class="flex flex-wrap items-center gap-gutter-sm">
+        <button role="tab" aria-selected="true" data-cat="semua" class="news-tab px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">Semua</button>
+        <button role="tab" aria-selected="false" data-cat="Berita" class="news-tab px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary font-label text-label-lg transition-colors duration-state-change">Berita Kampus</button>
+        <button role="tab" aria-selected="false" data-cat="Pengumuman" class="news-tab px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary font-label text-label-lg transition-colors duration-state-change">Pengumuman Resmi</button>
+        <button role="tab" aria-selected="false" data-cat="Praktik Klinik" class="news-tab px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary font-label text-label-lg transition-colors duration-state-change">Praktik Klinik</button>
+      </div>
+    </div>
+
+    <!-- Split View: Article List (Left 5 cols) + Article Detail Reader (Right 7 cols) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left: Searchable Paginated List -->
+      <section aria-label="Daftar Artikel" class="lg:col-span-5 flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span id="news-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Menampilkan 4 artikel</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">Halaman 1 / 3</span>
+        </div>
+
+        <div id="news-list" class="flex flex-col gap-gutter-md">
+          <button type="button" data-article="0" data-cat="Praktik Klinik" class="news-item text-left bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Praktik Klinik</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">21 DES 2026</span>
+            </div>
+            <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Penyerahan 124 Mahasiswa Praktik Klinik Angkatan XII di Rumah Sakit Pendidikan Mitra</h2>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant">/berita/penyerahan-mahasiswa-praktik-klinik-xii</p>
+          </button>
+
+          <button type="button" data-article="1" data-cat="Pengumuman" class="news-item text-left bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-md p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Pengumuman</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">22 DES 2026</span>
+            </div>
+            <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Jadwal Pembekalan &amp; Uji Kredensial Praktik Klinik Semester Genap 2026/2027</h2>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant">/pengumuman/jadwal-pembekalan-kredensial-genap</p>
+          </button>
+
+          <button type="button" data-article="2" data-cat="Berita" class="news-item text-left bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-md p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Berita</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">17 DES 2026</span>
+            </div>
+            <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Hibah Penelitian Terapan Dosen Farmasi untuk Formulasi Antiseptik Herbal</h2>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant">/berita/hibah-penelitian-antiseptik-herbal</p>
+          </button>
+
+          <button type="button" data-article="3" data-cat="Berita" class="news-item text-left bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary rounded-md p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Berita</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">12 DES 2026</span>
+            </div>
+            <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Workshop Kurikulum Berbasis Outcome &amp; Evaluasi OSCE Kebidanan 2026</h2>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant">/berita/workshop-kurikulum-osce-kebidanan</p>
+          </button>
+        </div>
+
+        <!-- Pagination -->
+        <nav aria-label="Paginasi Berita" class="flex items-center justify-between pt-gutter-sm">
+          <button type="button" disabled class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm opacity-60 cursor-not-allowed">Sebelumnya</button>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary font-mono text-mono-sm flex items-center justify-center">1</span>
+            <button type="button" class="w-8 h-8 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-sm hover:border-light-primary flex items-center justify-center">2</button>
+            <button type="button" class="w-8 h-8 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-sm hover:border-light-primary flex items-center justify-center">3</button>
+          </div>
+          <button type="button" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-sm hover:border-light-primary">Berikutnya</button>
+        </nav>
+      </section>
+
+      <!-- Right: Full Article Detail View -->
+      <article aria-label="Detail Berita" class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+        <img id="detail-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCYbj0iDEoyr9mnQI9RJj22-tgEdN8XGz72e0kExQgE_4l1VkGIoUJ5StTGbjV1dfFqHJpEdpQBTrNXHAVeOYatPw9zCxjKnNXWRi24H7hkR5qdZx-A4QdPDTYAszvTj87fuztvdZP_--wMcf11mA_it1lfKW69C8RFtMWWrWOSVo55ZGgkTfMPDc-AMzyq9D2JJJuINSvDV6HS0aDDhD3bsYwNFp9ClrUPJO9-P8rlnG90snRuCgbCPA" alt="Mahasiswa praktik klinik STIKes Harmoni Medika" class="w-full h-64 lg:h-72 object-cover">
+        <div class="p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span id="detail-badge" class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Praktik Klinik</span>
+            <span id="detail-date" class="font-mono text-mono-sm text-light-on-surface-variant">21 Desember 2026</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">· Oleh Humas Akademik</span>
+          </div>
+
+          <h2 id="detail-title" class="font-headline text-headline-lg-mobile lg:text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">
+            Penyerahan 124 Mahasiswa Praktik Klinik Angkatan XII di Rumah Sakit Pendidikan Mitra
+          </h2>
+
+          <div id="detail-body" class="flex flex-col gap-gutter-md font-body text-body-md text-light-on-surface-variant text-pretty">
+            <p>
+              Sebanyak 124 mahasiswa Program Studi S1 Ilmu Keperawatan dan Pendidikan Profesi Ners STIKes Harmoni Medika resmi diterjunkan ke enam rumah sakit pendidikan mitra untuk menjalani rotasi praktik klinik semester genap tahun akademik 2026/2027.
+            </p>
+            <p>
+              Sebelum penempatan, seluruh peserta telah menyelesaikan ujian kredensial pra-klinik di Laboratorium OSCE kampus serta memperoleh pembekalan keselamatan pasien (patient safety), pencegahan pengendalian infeksi (PPI), dan etika komunikasi terapeutik.
+            </p>
+            <p>
+              Koordinator Lahan Praktik Klinik menyampaikan bahwa selama 12 minggu ke depan, mahasiswa akan dibimbing langsung oleh preceptor klinis rumah sakit dengan rasio pendampingan maksimal 1:6 guna memastikan pencapaian target kompetensi di unit IGD, ICU, dan rawat inap medikal bedah.
+            </p>
+          </div>
+
+          <div class="pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span id="detail-slug" class="font-mono text-mono-sm text-light-on-surface-variant">Slug: penyerahan-mahasiswa-praktik-klinik-xii</span>
+            <a href="../lahan-praktik/LahanPraktikProdi.html" class="font-label text-label-lg text-light-secondary hover:text-light-primary inline-flex items-center gap-gutter-xs">
+              <span>Lihat Daftar Lahan Praktik Mitra</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- Footer (Shell Parity) -->
+  <footer id="footer-tautan" class="bg-light-primary text-light-on-primary pt-12 pb-8 mt-auto">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-xl pb-10 border-b border-light-on-primary/15">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md text-light-secondary-container" aria-hidden="true">local_hospital</span>
+            <span class="font-headline text-title-lg text-light-on-primary">STIKes Harmoni Medika</span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-primary-container max-w-sm">
+            Jl. Kesehatan Harmoni No. 48, Surabaya, Jawa Timur 60285 · Telp (031) 555-0194 · info@harmoni-medika.ac.id
+          </p>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-title-md text-light-on-primary">Informasi Publik</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-primary-container">
+            <li><a href="../beranda-portal/BerandaPortal.html#sambutan" class="hover:text-light-on-primary">Visi, Misi &amp; Sambutan</a></li>
+            <li><a href="../lahan-praktik/LahanPraktikProdi.html#prodi" class="hover:text-light-on-primary">Program Studi</a></li>
+            <li><a href="../lahan-praktik/LahanPraktikProdi.html" class="hover:text-light-on-primary">Lahan Praktik Klinik</a></li>
+            <li><a href="../lahan-praktik/LahanPraktikProdi.html#fasilitas" class="hover:text-light-on-primary">Fasilitas Kampus</a></li>
+            <li><a href="#daftar-berita" class="hover:text-light-on-primary">Berita &amp; Pengumuman</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-title-md text-light-on-primary">Tautan Sistem Informasi</h3>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xs font-body text-body-sm text-light-on-primary-container">
+            <li><a href="#" class="hover:text-light-on-primary inline-flex items-center gap-1">SIAKAD Kampus <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span></a></li>
+            <li><a href="#" class="hover:text-light-on-primary inline-flex items-center gap-1">PMB Online <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span></a></li>
+            <li><a href="#" class="hover:text-light-on-primary inline-flex items-center gap-1">E-Learning LMS <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span></a></li>
+            <li><a href="#" class="hover:text-light-on-primary inline-flex items-center gap-1">Perpustakaan Digital <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span></a></li>
+            <li><a href="#" class="hover:text-light-on-primary inline-flex items-center gap-1">Repository Ilmiah <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span></a></li>
+            <li><a href="../admin-login/LoginAdmin.html" class="hover:text-light-on-primary inline-flex items-center gap-1">Login Admin / Editor <span class="material-symbols-outlined text-body-sm" aria-hidden="true">login</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-gutter-sm font-body text-body-sm text-light-on-primary-container">
+        <p>© 2026 STIKes Harmoni Medika. Hak Cipta Dilindungi.</p>
+        <p class="font-mono text-mono-sm">Portal Institusi v1.0</p>
+      </div>
+    </div>
+  </footer>
+
+  <script data-stitch-original-script="5afe22ee9d23abc1===../../images/berita_klinik_rs.jpg|||31d0fa9872554869===../../images/fasilitas_lab_osce.jpg|||2c72ab7a8c0895c6===../../images/hero_kampus_utama.jpg|||31d0fa9872554869===../../images/fasilitas_lab_osce.jpg">
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn?.addEventListener('click', () => {
+      const isOpen = !mobileMenu.hasAttribute('hidden');
+      if (isOpen) { mobileMenu.setAttribute('hidden', ''); menuBtn.setAttribute('aria-expanded', 'false'); }
+      else { mobileMenu.removeAttribute('hidden'); menuBtn.setAttribute('aria-expanded', 'true'); }
+    });
+
+    const articles = [
+      {
+        badge: 'Praktik Klinik',
+        date: '21 Desember 2026',
+        title: 'Penyerahan 124 Mahasiswa Praktik Klinik Angkatan XII di Rumah Sakit Pendidikan Mitra',
+        slug: 'penyerahan-mahasiswa-praktik-klinik-xii',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCYbj0iDEoyr9mnQI9RJj22-tgEdN8XGz72e0kExQgE_4l1VkGIoUJ5StTGbjV1dfFqHJpEdpQBTrNXHAVeOYatPw9zCxjKnNXWRi24H7hkR5qdZx-A4QdPDTYAszvTj87fuztvdZP_--wMcf11mA_it1lfKW69C8RFtMWWrWOSVo55ZGgkTfMPDc-AMzyq9D2JJJuINSvDV6HS0aDDhD3bsYwNFp9ClrUPJO9-P8rlnG90snRuCgbCPA',
+        paragraphs: [
+          'Sebanyak 124 mahasiswa Program Studi S1 Ilmu Keperawatan dan Pendidikan Profesi Ners STIKes Harmoni Medika resmi diterjunkan ke enam rumah sakit pendidikan mitra untuk menjalani rotasi praktik klinik semester genap tahun akademik 2026/2027.',
+          'Sebelum penempatan, seluruh peserta telah menyelesaikan ujian kredensial pra-klinik di Laboratorium OSCE kampus serta memperoleh pembekalan keselamatan pasien (patient safety), pencegahan pengendalian infeksi (PPI), dan etika komunikasi terapeutik.',
+          'Koordinator Lahan Praktik Klinik menyampaikan bahwa selama 12 minggu ke depan, mahasiswa akan dibimbing langsung oleh preceptor klinis rumah sakit dengan rasio pendampingan maksimal 1:6.'
+        ]
+      },
+      {
+        badge: 'Pengumuman',
+        date: '22 Desember 2026',
+        title: 'Jadwal Pembekalan & Uji Kredensial Praktik Klinik Semester Genap 2026/2027',
+        slug: 'jadwal-pembekalan-kredensial-genap',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrA27S7PLiwBLq7_ig1Lj7aONEMiQv_GpgoCHlvdNOkENx3YjPk4Vn3ClZMyKYZixEgXfQpsufnrLD28y5QjFZ8khRwlBukAttH4HTGwjgpqqLEiLqexhMWPB_gD7ucWCE7bVTn5HHZGtsVLufKNK5LC-AEEPr2jru5fhKuD22w9qd-RopBoayxRP6QTQ0SxtAT1Ov8Pj9tRlI1b9n22th9OOa0GBe0LAerSeNuZ4J3VtJy9LO4eY80iKdNi4g',
+        paragraphs: [
+          'Diberitahukan kepada seluruh mahasiswa semester VI S1 Keperawatan, semester IV D3 Kebidanan, dan mahasiswa Profesi Ners bahwa pembekalan wajib praktik klinik dilaksanakan pada 5–7 Januari 2027 di Auditorium Kampus Utama.',
+          'Uji kredensial keterampilan dasar klinik akan dilaksanakan per kelompok di Laboratorium OSCE pada 8–10 Januari 2027. Mahasiswa diwajibkan membawa buku logbook kompetensi dan sertifikat vaksinasi hepatitis B.'
+        ]
+      },
+      {
+        badge: 'Berita',
+        date: '17 Desember 2026',
+        title: 'Hibah Penelitian Terapan Dosen Farmasi untuk Formulasi Antiseptik Herbal',
+        slug: 'hibah-penelitian-antiseptik-herbal',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrAhynkURpzJn_tdbbKOj6Rai2HPWkS_ABHFvDxA9BHITi_jJhr_nahXxsr4S9XXMUzEqQh3bbOfSGwzJUVBR0HAd-AV3cU5JGsq8E83WPw4m6geKAoxk-fRtzs43TTjgM_GPgK0Hm9FYG0Ui4ODW9jq7QIR7aYPW8JIygJX0iIH_pLiuH3Nl81NuHmkVVJxuis7X_ssyjeKj-ETQ0a0QwAJ6NPIuP5zQboB_08gSgJFi5R7Yn2Bz1nlJVw',
+        paragraphs: [
+          'Tim peneliti Program Studi S1 Farmasi Klinis STIKes Harmoni Medika berhasil meraih hibah penelitian terapan tingkat nasional untuk pengembangan sediaan antiseptik tangan berbasis ekstrak daun sirih merah.',
+          'Penelitian ini melibatkan tiga mahasiswa tingkat akhir sebagai asisten riset dan akan diuji efektivitas mikrobiologisnya bersama instalasi farmasi rumah sakit mitra.'
+        ]
+      },
+      {
+        badge: 'Berita',
+        date: '12 Desember 2026',
+        title: 'Workshop Kurikulum Berbasis Outcome & Evaluasi OSCE Kebidanan 2026',
+        slug: 'workshop-kurikulum-osce-kebidanan',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrA27S7PLiwBLq7_ig1Lj7aONEMiQv_GpgoCHlvdNOkENx3YjPk4Vn3ClZMyKYZixEgXfQpsufnrLD28y5QjFZ8khRwlBukAttH4HTGwjgpqqLEiLqexhMWPB_gD7ucWCE7bVTn5HHZGtsVLufKNK5LC-AEEPr2jru5fhKuD22w9qd-RopBoayxRP6QTQ0SxtAT1Ov8Pj9tRlI1b9n22th9OOa0GBe0LAerSeNuZ4J3VtJy9LO4eY80iKdNi4g',
+        paragraphs: [
+          'Program Studi D3 Kebidanan menyelenggarakan lokakarya penyelarasan instrumen uji kompetensi OSCE bersama organisasi profesi dan pembimbing klinik RSIA mitra.',
+          'Kegiatan ini memastikan setiap skenario stase persalinan normal dan deteksi dini kegawatdaruratan maternal sesuai standar kompetensi nasional terbaru.'
+        ]
+      }
+    ];
+
+    const newsItems = document.querySelectorAll('.news-item');
+    const newsTabs = document.querySelectorAll('.news-tab');
+    const searchInput = document.getElementById('news-search');
+    const newsCount = document.getElementById('news-count');
+    let activeCat = 'semua';
+
+    function selectArticle(idx) {
+      const art = articles[idx];
+      if (!art) return;
+      document.getElementById('detail-img').src = art.img;
+      document.getElementById('detail-badge').textContent = art.badge;
+      document.getElementById('detail-date').textContent = art.date;
+      document.getElementById('detail-title').textContent = art.title;
+      document.getElementById('detail-slug').textContent = 'Slug: ' + art.slug;
+      document.getElementById('detail-body').innerHTML = art.paragraphs.map(p => `<p>${p}</p>`).join('');
+
+      newsItems.forEach((el, i) => {
+        if (Number(el.dataset.article) === idx) {
+          el.classList.remove('border', 'border-light-outline-variant');
+          el.classList.add('border-2', 'border-light-primary');
+        } else {
+          el.classList.remove('border-2', 'border-light-primary');
+          el.classList.add('border', 'border-light-outline-variant');
+        }
+      });
+    }
+
+    function filterNews() {
+      const q = (searchInput?.value || '').trim().toLowerCase();
+      let count = 0;
+      newsItems.forEach((item) => {
+        const cat = item.dataset.cat || '';
+        const text = item.textContent.toLowerCase();
+        const matchCat = activeCat === 'semua' || cat === activeCat;
+        const matchQ = !q || text.includes(q);
+        if (matchCat && matchQ) { item.removeAttribute('hidden'); count++; }
+        else { item.setAttribute('hidden', ''); }
+      });
+      if (newsCount) newsCount.textContent = `Menampilkan ${count} artikel`;
+    }
+
+    newsItems.forEach((item) => {
+      item.addEventListener('click', () => selectArticle(Number(item.dataset.article || 0)));
+    });
+
+    newsTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        activeCat = tab.dataset.cat || 'semua';
+        newsTabs.forEach((t) => {
+          const sel = t === tab;
+          t.setAttribute('aria-selected', sel ? 'true' : 'false');
+          t.className = sel
+            ? 'news-tab px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change'
+            : 'news-tab px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary font-label text-label-lg transition-colors duration-state-change';
+        });
+        filterNews();
+      });
+    });
+
+    searchInput?.addEventListener('input', filterNews);
+  </script>
+
+
+</body></html>

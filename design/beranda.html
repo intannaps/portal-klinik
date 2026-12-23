@@ -1,0 +1,1048 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — Portal Institusi STIKes Harmoni Medika</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold-container': '#FDE68A',
+        'on-gold-container': '#422006',
+        'light-primary': '#970046',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#BE185D',
+        'light-on-primary-container': '#FFD5DD',
+        'light-secondary': '#9B3F5B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE8FAC',
+        'light-on-secondary-container': '#782440',
+        'light-tertiary': '#005824',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#007331',
+        'light-on-tertiary-container': '#95F5A3',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#26181B',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#EED4D8',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0F2',
+        'light-surface-container': '#FFE8EC',
+        'light-surface-container-high': '#FCE2E6',
+        'light-surface-container-highest': '#F7DCE0',
+        'light-on-surface': '#26181B',
+        'light-surface-variant': '#FEDAE0',
+        'light-on-surface-variant': '#594046',
+        'light-outline': '#8D7075',
+        'light-outline-variant': '#E0BEC4',
+        'light-inverse-surface': '#3C2C30',
+        'light-inverse-on-surface': '#FFECEF',
+        'light-inverse-primary': '#FFB1C3',
+        'dark-primary': '#FFB1C3',
+        'dark-on-primary': '#66002D',
+        'dark-primary-container': '#BE185D',
+        'dark-on-primary-container': '#FFD5DD',
+        'dark-secondary': '#FFB1C3',
+        'dark-on-secondary': '#5F102E',
+        'dark-secondary-container': '#7D2844',
+        'dark-on-secondary-container': '#FF96B1',
+        'dark-tertiary': '#7CDB8C',
+        'dark-on-tertiary': '#003915',
+        'dark-tertiary-container': '#007331',
+        'dark-on-tertiary-container': '#95F5A3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1D1013',
+        'dark-on-background': '#F7DCE0',
+        'dark-surface': '#1D1013',
+        'dark-surface-dim': '#1D1013',
+        'dark-surface-bright': '#463538',
+        'dark-surface-container-lowest': '#170A0E',
+        'dark-surface-container-low': '#26181B',
+        'dark-surface-container': '#2A1C1F',
+        'dark-surface-container-high': '#352629',
+        'dark-surface-container-highest': '#413034',
+        'dark-on-surface': '#F7DCE0',
+        'dark-surface-variant': '#594046',
+        'dark-on-surface-variant': '#E0BEC4',
+        'dark-outline': '#A8898F',
+        'dark-outline-variant': '#594046',
+        'dark-inverse-surface': '#F7DCE0',
+        'dark-inverse-on-surface': '#3C2C30',
+        'dark-inverse-primary': '#B81059',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+      <a href="#beranda" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+        <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_hospital</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-light-primary leading-none" data-design-text-token="title-md">STIKes Harmoni Medika</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant mt-0.5" data-design-text-token="mono-sm">PORTAL INSTITUSI RESMI</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="#beranda" class="font-label text-label-lg text-light-primary border-b-2 border-light-secondary py-1" data-design-text-token="label-lg">Beranda</a>
+        <a href="#lahan-praktik" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Lahan Praktik</a>
+        <a href="#berita" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Berita &amp; Pengumuman</a>
+        <a href="#sambutan" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Visi &amp; Misi</a>
+        <a href="#prodi" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Program Studi</a>
+        <a href="#fasilitas" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Fasilitas</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="#footer-tautan" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-4 py-2 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+          <span data-design-text-token="label-lg">Portal Admin</span>
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu navigasi" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" hidden class="lg:hidden bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-md py-gutter-md">
+      <nav aria-label="Navigasi Seluler" class="flex flex-col gap-gutter-sm">
+        <a href="#beranda" class="px-3 py-2 rounded bg-light-surface-container-low font-label text-label-lg text-light-primary">Beranda</a>
+        <a href="#lahan-praktik" class="px-3 py-2 rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Lahan Praktik Klinik</a>
+        <a href="#berita" class="px-3 py-2 rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Berita &amp; Pengumuman</a>
+        <a href="#sambutan" class="px-3 py-2 rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Sambutan &amp; Visi Misi</a>
+        <a href="#prodi" class="px-3 py-2 rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Program Studi</a>
+        <a href="#fasilitas" class="px-3 py-2 rounded font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Fasilitas</a>
+        <a href="#footer-tautan" class="mt-2 px-3 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg text-center">Portal Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="beranda" class="flex-1">
+
+    <!-- Hero Slider + Floating Quick-Stats Bar -->
+    <section aria-label="Sorotan Utama Kampus" class="relative pb-gutter-xl lg:pb-12">
+      <div class="relative overflow-hidden bg-light-primary min-h-[460px] lg:min-h-[540px] flex items-center">
+        <!-- Background Image -->
+        <img id="hero-image" src="https://lh3.googleusercontent.com/aida/ALJJyrAhynkURpzJn_tdbbKOj6Rai2HPWkS_ABHFvDxA9BHITi_jJhr_nahXxsr4S9XXMUzEqQh3bbOfSGwzJUVBR0HAd-AV3cU5JGsq8E83WPw4m6geKAoxk-fRtzs43TTjgM_GPgK0Hm9FYG0Ui4ODW9jq7QIR7aYPW8JIygJX0iIH_pLiuH3Nl81NuHmkVVJxuis7X_ssyjeKj-ETQ0a0QwAJ6NPIuP5zQboB_08gSgJFi5R7Yn2Bz1nlJVw" alt="Gedung utama kampus STIKes Harmoni Medika dan mahasiswa kesehatan" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-r from-light-primary/95 via-light-primary/80 to-light-primary/35"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto w-full px-gutter-md lg:px-page-margin py-12 lg:py-16 pb-20 lg:pb-24">
+          <div class="max-w-2xl flex flex-col gap-gutter-md">
+            <div class="inline-flex items-center gap-gutter-xs self-start px-3 py-1 rounded-full bg-light-secondary text-light-on-secondary">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>
+              <span id="hero-eyebrow" class="font-label text-label-sm" data-design-text-token="label-sm">TERAKREDITASI LAM-PTKes · TAHUN AKADEMIK 2026/2027</span>
+            </div>
+
+            <h1 id="hero-title" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-primary text-balance" data-design-text-token="display-lg">
+              Pendidikan Tinggi Kesehatan Berbasis Praktik Klinik Terpadu
+            </h1>
+
+            <p id="hero-desc" class="font-body text-body-md lg:text-body-lg text-light-on-primary-container text-pretty max-w-prose" data-design-text-token="body-lg">
+              Pusat informasi resmi akademik, berita kampus, dan sebaran lahan praktik klinik mitra bagi calon mahasiswa, mahasiswa aktif, orang tua, dan institusi kesehatan.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+              <a href="#lahan-praktik" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded bg-light-secondary text-light-on-secondary font-label text-label-lg hover:bg-light-secondary-container hover:text-light-on-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_hospital</span>
+                <span data-design-text-token="label-lg">Jelajahi Lahan Praktik</span>
+              </a>
+
+              <a href="#prodi" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded bg-light-surface-container-lowest text-light-primary font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Lihat Program Studi</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Slider Controls -->
+          <div class="mt-gutter-lg flex items-center justify-between max-w-2xl">
+            <div class="flex items-center gap-gutter-sm" role="group" aria-label="Pilih slide hero">
+              <button type="button" class="hero-dot w-8 h-2 rounded-full bg-light-on-primary transition-colors duration-state-change" data-slide="0" aria-label="Slide 1"></button>
+              <button type="button" class="hero-dot w-2.5 h-2 rounded-full bg-light-on-primary/40 hover:bg-light-on-primary/70 transition-colors duration-state-change" data-slide="1" aria-label="Slide 2"></button>
+              <button type="button" class="hero-dot w-2.5 h-2 rounded-full bg-light-on-primary/40 hover:bg-light-on-primary/70 transition-colors duration-state-change" data-slide="2" aria-label="Slide 3"></button>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <button id="hero-prev" type="button" aria-label="Slide sebelumnya" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest/15 text-light-on-primary border border-light-on-primary/30 hover:bg-light-surface-container-lowest/25 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              </button>
+              <button id="hero-next" type="button" aria-label="Slide berikutnya" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest/15 text-light-on-primary border border-light-on-primary/30 hover:bg-light-surface-container-lowest/25 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Quick-Stats Bar -->
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin -mt-10 relative z-20">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-light-outline-variant">
+          <div class="p-gutter-md lg:p-gutter-lg flex items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded bg-light-surface-container-low text-light-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+            </div>
+            <div>
+              <p class="font-headline text-headline-md text-light-primary tabular-nums leading-none">4</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-1" data-design-text-token="body-sm">Program Studi Aktif</p>
+            </div>
+          </div>
+          <div class="p-gutter-md lg:p-gutter-lg flex items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">domain_add</span>
+            </div>
+            <div>
+              <p class="font-headline text-headline-md text-light-primary tabular-nums leading-none">24</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-1" data-design-text-token="body-sm">Lahan Praktik Mitra</p>
+            </div>
+          </div>
+          <div class="p-gutter-md lg:p-gutter-lg flex items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded bg-light-surface-container-low text-light-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">groups</span>
+            </div>
+            <div>
+              <p class="font-headline text-headline-md text-light-primary tabular-nums leading-none">1.480</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-1" data-design-text-token="body-sm">Mahasiswa Terdaftar</p>
+            </div>
+          </div>
+          <div class="p-gutter-md lg:p-gutter-lg flex items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded bg-light-surface-container-low text-light-secondary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">clinical_notes</span>
+            </div>
+            <div>
+              <p class="font-headline text-headline-md text-light-primary tabular-nums leading-none">96%</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-1" data-design-text-token="body-sm">Serapan Lulusan Klinik</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature Section: Info Lahan Praktik Klinik per Program Studi -->
+    <section id="lahan-praktik" class="py-12 lg:py-section max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md mb-gutter-xl">
+        <div class="max-w-2xl flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-light-secondary uppercase tracking-wider" data-design-text-token="mono-sm">FITUR KHAS · KEMITRAAN KLINIK</span>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+            Informasi Lahan Praktik Klinik per Program Studi
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Saring rumah sakit, puskesmas, dan klinik mitra resmi berdasarkan program studi untuk melihat unit rotasi dan kuota mahasiswa per gelombang.
+          </p>
+        </div>
+        <div class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" id="site-count-label">
+          Menampilkan 6 dari 24 lahan praktik
+        </div>
+      </div>
+
+      <!-- Filter & Search Controls -->
+      <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md lg:p-gutter-lg mb-gutter-lg flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-end">
+          <div class="lg:col-span-5">
+            <!-- COMPONENT: input-field-icon -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Cari Rumah Sakit / Wilayah</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-light-on-surface-variant absolute left-3 pointer-events-none text-title-lg" aria-hidden="true">search</span>
+                <input id="practice-search" type="search" placeholder="Contoh: RSUD, Surabaya, Puskesmas..." class="w-full pl-10 pr-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+            </label>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Filter Program Studi</span>
+            <!-- COMPONENT: tabs-horizontal -->
+            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+              <div id="prodi-tabs" role="tablist" aria-label="Filter Program Studi" class="flex flex-wrap items-center gap-gutter-sm">
+                <button role="tab" aria-selected="true" data-prodi="semua" class="prodi-tab px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Semua Prodi</span>
+                </button>
+                <button role="tab" aria-selected="false" data-prodi="S1 Keperawatan" class="prodi-tab px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">S1 Keperawatan</span>
+                </button>
+                <button role="tab" aria-selected="false" data-prodi="Profesi Ners" class="prodi-tab px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Profesi Ners</span>
+                </button>
+                <button role="tab" aria-selected="false" data-prodi="D3 Kebidanan" class="prodi-tab px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">D3 Kebidanan</span>
+                </button>
+                <button role="tab" aria-selected="false" data-prodi="S1 Farmasi" class="prodi-tab px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">S1 Farmasi</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Practice Sites Grid -->
+      <div id="practice-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Card 1 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-prodis="S1 Keperawatan,Profesi Ners" data-search="rsud dr. soetomo surabaya tipe a medikal bedah icu" class="practice-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-gold-container text-on-gold-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">Aktif · Kuota 36 Mhs</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">TIPE A</span>
+            </div>
+            <header class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">RSUD Dr. Soetomo Surabaya</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant flex items-center gap-gutter-xs" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">location_on</span>
+                <span>Surabaya, Jawa Timur</span>
+              </p>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Pusat rotasi keperawatan medikal bedah, gawat darurat (IGD), dan perawatan intensif dengan 8 pembimbing klinik tersertifikasi.
+            </p>
+            <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+              <span class="px-2.5 py-0.5 rounded bg-light-surface-container text-light-primary font-label text-label-sm">S1 Keperawatan</span>
+              <span class="px-2.5 py-0.5 rounded bg-light-surface-container text-light-primary font-label text-label-sm">Profesi Ners</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="practice-detail hidden p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface-variant">
+              <p><strong class="text-light-on-surface">Unit Rotasi:</strong> IGD, ICU, Bedah Umum, Anak.</p>
+              <p class="mt-1"><strong class="text-light-on-surface">Masa MoU:</strong> Berlaku hingga Desember 2028.</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+              <button type="button" class="toggle-detail-btn font-label text-label-lg text-light-secondary hover:text-light-primary inline-flex items-center gap-gutter-xs">
+                <span>Detail Lahan &amp; Unit</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-prodis="D3 Kebidanan,S1 Keperawatan" data-search="rsia putri surabaya kebidanan persalinan nicu" class="practice-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-gold-container text-on-gold-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">Aktif · Kuota 24 Mhs</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">RSIA</span>
+            </div>
+            <header class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">RSIA Putri Surabaya</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant flex items-center gap-gutter-xs" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">location_on</span>
+                <span>Surabaya Timur</span>
+              </p>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Lahan praktik unggulan asuhan kebidanan komprehensif, persalinan normal, perawatan nifas, serta neonatologi (NICU).
+            </p>
+            <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+              <span class="px-2.5 py-0.5 rounded bg-light-surface-container text-light-primary font-label text-label-sm">D3 Kebidanan</span>
+              <span class="px-2.5 py-0.5 rounded bg-light-surface-container text-light-primary font-label text-label-sm">S1 Keperawatan</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="practice-detail hidden p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface-variant">
+              <p><strong class="text-light-on-surface">Unit Rotasi:</strong> Kamar Bersalin, Poli KIA, NICU.</p>
+              <p class="mt-1"><strong class="text-light-on-surface">Masa MoU:</strong> Berlaku hingga Agustus 2029.</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+              <button type="button" class="toggle-detail-btn font-label text-label-lg text-light-secondary hover:text-light-primary inline-flex items-center gap-gutter-xs">
+                <span>Detail Lahan &amp; Unit</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-prodis="S1 Farmasi" data-search="rsud haji provinsi jawa timur farmasi klinis depo obat" class="practice-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-gold-container text-on-gold-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">Aktif · Kuota 18 Mhs</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">TIPE B</span>
+            </div>
+            <header class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">RSUD Haji Provinsi Jawa Timur</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant flex items-center gap-gutter-xs" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">location_on</span>
+                <span>Sukolilo, Surabaya</span>
+              </p>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Praktik kerja lapangan farmasi klinis, manajemen instalasi farmasi rumah sakit, dan konseling terapi obat pasien rawat inap.
+            </p>
+            <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+              <span class="px-2.5 py-0.5 rounded bg-light-surface-container text-light-primary font-label text-label-sm">S1 Farmasi</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="practice-detail hidden p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface-variant">
+              <p><strong class="text-light-on-surface">Unit Rotasi:</strong> Depo Rawat Jalan, Gudang Farmasi, PIO.</p>
+              <p class="mt-1"><strong class="text-light-on-surface">Masa MoU:</strong> Berlaku hingga Oktober 2027.</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+              <button type="button" class="toggle-detail-btn font-label text-label-lg text-light-secondary hover:text-light-primary inline-flex items-center gap-gutter-xs">
+                <span>Detail Lahan &amp; Unit</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-prodis="D3 Kebidanan,S1 Keperawatan,Profesi Ners" data-search="puskesmas jagir surabaya komunitas keluarga kia" class="practice-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-gold-container text-on-gold-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">Aktif · Kuota 28 Mhs</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">PUSKESMAS</span>
+            </div>
+            <header class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Puskesmas Jagir Surabaya</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant flex items-center gap-gutter-xs" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">location_on</span>
+                <span>Wonokromo, Surabaya</span>
+              </p>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Lahan praktik pelayanan kesehatan primer, keperawatan komunitas keluarga, imunisasi, dan klinik KIA terpadu.
+            </p>
+            <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+              <span class="px-2.5 py-0.5 rounded bg-light-surface-container text-light-primary font-label text-label-sm">D3 Kebidanan</span>
+              <span class="px-2.5 py-0.5 rounded bg-light-surface-container text-light-primary font-label text-label-sm">Profesi Ners</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="practice-detail hidden p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface-variant">
+              <p><strong class="text-light-on-surface">Unit Rotasi:</strong> Poli Umum, KIA/KB, Posyandu Binaan.</p>
+              <p class="mt-1"><strong class="text-light-on-surface">Masa MoU:</strong> Berlaku hingga Mei 2028.</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+              <button type="button" class="toggle-detail-btn font-label text-label-lg text-light-secondary hover:text-light-primary inline-flex items-center gap-gutter-xs">
+                <span>Detail Lahan &amp; Unit</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-prodis="Profesi Ners,S1 Keperawatan" data-search="rsud sidoarjo jiwo gerontik ortopedi" class="practice-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-gold-container text-on-gold-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">Aktif · Kuota 30 Mhs</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">TIPE B</span>
+            </div>
+            <header class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">RSUD R.T. Notopuro Sidoarjo</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant flex items-center gap-gutter-xs" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">location_on</span>
+                <span>Kabupaten Sidoarjo</span>
+              </p>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Stase manajemen keperawatan bangsal, keperawatan gerontik, serta rehabilitasi medik dengan rasio bimbingan 1:6.
+            </p>
+            <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+              <span class="px-2.5 py-0.5 rounded bg-light-surface-container text-light-primary font-label text-label-sm">Profesi Ners</span>
+              <span class="px-2.5 py-0.5 rounded bg-light-surface-container text-light-primary font-label text-label-sm">S1 Keperawatan</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="practice-detail hidden p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface-variant">
+              <p><strong class="text-light-on-surface">Unit Rotasi:</strong> Ruang Penyakit Dalam, Geriatri, Manajemen Bangsal.</p>
+              <p class="mt-1"><strong class="text-light-on-surface">Masa MoU:</strong> Berlaku hingga Januari 2029.</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+              <button type="button" class="toggle-detail-btn font-label text-label-lg text-light-secondary hover:text-light-primary inline-flex items-center gap-gutter-xs">
+                <span>Detail Lahan &amp; Unit</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-prodis="S1 Farmasi" data-search="apotek kimia farma darmokali surabaya farmasi komunitas" class="practice-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-gold-container text-on-gold-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">Aktif · Kuota 16 Mhs</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">KOMUNITAS</span>
+            </div>
+            <header class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Apotek Pendidikan Kimia Farma</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant flex items-center gap-gutter-xs" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">location_on</span>
+                <span>Darmo, Surabaya</span>
+              </p>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Praktik pelayanan kefarmasian komunitas, skrining resep elektronik, swamedikasi, dan manajemen rantai pasok obat.
+            </p>
+            <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+              <span class="px-2.5 py-0.5 rounded bg-light-surface-container text-light-primary font-label text-label-sm">S1 Farmasi</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="practice-detail hidden p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface-variant">
+              <p><strong class="text-light-on-surface">Unit Rotasi:</strong> Pelayanan Resep, Swamedikasi, Pengendalian Stok.</p>
+              <p class="mt-1"><strong class="text-light-on-surface">Masa MoU:</strong> Berlaku hingga November 2027.</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+              <button type="button" class="toggle-detail-btn font-label text-label-lg text-light-secondary hover:text-light-primary inline-flex items-center gap-gutter-xs">
+                <span>Detail Lahan &amp; Unit</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+      </div>
+
+      <div id="practice-empty" hidden class="p-gutter-xl text-center bg-light-surface-container-low border border-light-outline-variant rounded-md">
+        <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant mb-2" aria-hidden="true">search_off</span>
+        <p class="font-headline text-title-lg text-light-on-surface">Lahan praktik tidak ditemukan</p>
+        <p class="font-body text-body-md text-light-on-surface-variant mt-1">Ubah kata kunci pencarian atau pilih tab &#34;Semua Prodi&#34; untuk melihat seluruh mitra.</p>
+      </div>
+    </section>
+
+    <!-- Berita Kampus & Pengumuman Resmi -->
+    <section id="berita" class="bg-light-surface-container-low border-y border-light-outline-variant py-12 lg:py-section">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-stretch">
+
+          <!-- Berita Kampus (8 Cols) -->
+          <div class="md:col-span-7 lg:col-span-8 flex flex-col gap-gutter-lg">
+            <div class="flex items-end justify-between gap-gutter-md">
+              <div>
+                <span class="font-mono text-mono-sm text-light-secondary uppercase tracking-wider" data-design-text-token="mono-sm">KABAR KAMPUS</span>
+                <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface mt-1" data-design-text-token="headline-lg">Berita Terbaru</h2>
+              </div>
+              <a href="#berita" class="font-label text-label-lg text-light-primary hover:text-light-secondary inline-flex items-center gap-gutter-xs shrink-0">
+                <span>Semua Berita</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+
+            <!-- Featured News -->
+            <a href="#berita" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden grid grid-cols-1 md:grid-cols-12 hover:border-light-primary transition-colors duration-state-change">
+              <div class="md:col-span-5">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCYbj0iDEoyr9mnQI9RJj22-tgEdN8XGz72e0kExQgE_4l1VkGIoUJ5StTGbjV1dfFqHJpEdpQBTrNXHAVeOYatPw9zCxjKnNXWRi24H7hkR5qdZx-A4QdPDTYAszvTj87fuztvdZP_--wMcf11mA_it1lfKW69C8RFtMWWrWOSVo55ZGgkTfMPDc-AMzyq9D2JJJuINSvDV6HS0aDDhD3bsYwNFp9ClrUPJO9-P8rlnG90snRuCgbCPA" alt="Mahasiswa keperawatan berdiskusi dengan pembimbing klinik" class="w-full h-56 md:h-full object-cover">
+              </div>
+              <div class="md:col-span-7 p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Praktik Klinik</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant">21 DES 2026</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface group-hover:text-light-primary text-balance" data-design-text-token="title-lg">
+                    Penyerahan 124 Mahasiswa Praktik Klinik Angkatan XII di Rumah Sakit Pendidikan Mitra
+                  </h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Mahasiswa Program Studi S1 Keperawatan dan Profesi Ners resmi memulai rotasi klinik semester genap dengan pendampingan langsung preceptor klinis.
+                  </p>
+                </div>
+                <span class="font-label text-label-lg text-light-secondary inline-flex items-center gap-gutter-xs">
+                  <span>Baca Selengkapnya</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </span>
+              </div>
+            </a>
+
+            <!-- Two Secondary News -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+              <a href="#berita" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm hover:border-light-primary transition-colors duration-state-change">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">17 DES 2026 · PENELITIAN</span>
+                  <h3 class="font-headline text-title-md text-light-on-surface group-hover:text-light-primary" data-design-text-token="title-md">
+                    Hibah Penelitian Terapan Dosen Farmasi untuk Formulasi Antiseptik Herbal
+                  </h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                    Tim riset STIKes Harmoni Medika lolos pendanaan nasional bidang pengembangan sediaan farmasi klinis ramah lingkungan.
+                  </p>
+                </div>
+              </a>
+
+              <a href="#berita" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm hover:border-light-primary transition-colors duration-state-change">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">12 DES 2026 · AKREDITASI</span>
+                  <h3 class="font-headline text-title-md text-light-on-surface group-hover:text-light-primary" data-design-text-token="title-md">
+                    Workshop Kurikulum Berbasis Outcome &amp; Evaluasi OSCE Kebidanan 2026
+                  </h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                    Pemutakhiran instrumen uji kompetensi stase persalinan dan kegawatdaruratan maternal neonatal bersama penguji eksternal.
+                  </p>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Pengumuman Akademik (4 Cols) -->
+          <aside class="md:col-span-5 lg:col-span-4 flex flex-col gap-gutter-lg">
+            <div>
+              <span class="font-mono text-mono-sm text-light-secondary uppercase tracking-wider" data-design-text-token="mono-sm">INFORMASI RESMI</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-md text-light-on-surface mt-1" data-design-text-token="headline-md">Pengumuman</h2>
+            </div>
+
+            <div class="flex-1 bg-light-surface-container-lowest border border-light-outline-variant rounded-md divide-y divide-light-outline-variant flex flex-col justify-between">
+              <a href="#berita" class="block p-gutter-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-gutter-sm mb-1">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">22 DES 2026</span>
+                  <span class="px-2 py-0.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Penting</span>
+                </div>
+                <p class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Jadwal Pembekalan &amp; Uji Kredensial Praktik Klinik Semester Genap 2026/2027</p>
+              </a>
+
+              <a href="#berita" class="block p-gutter-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-gutter-sm mb-1">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">19 DES 2026</span>
+                  <span class="px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Akademik</span>
+                </div>
+                <p class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Batas Akhir Unggah Logbook Keterampilan Klinik Mahasiswa Profesi Ners</p>
+              </a>
+
+              <a href="#berita" class="block p-gutter-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-gutter-sm mb-1">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">15 DES 2026</span>
+                  <span class="px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Beasiswa</span>
+                </div>
+                <p class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Pembukaan Pendaftaran Beasiswa Prestasi Akademik &amp; KIP Kuliah 2027</p>
+              </a>
+
+              <a href="#berita" class="block p-gutter-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-gutter-sm mb-1">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">10 DES 2026</span>
+                  <span class="px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Kalender</span>
+                </div>
+                <p class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Penyesuaian Jam Layanan Administrasi Akademik Selama Libur Akhir Tahun</p>
+              </a>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Sambutan Pimpinan & Visi-Misi -->
+    <section id="sambutan" class="py-12 lg:py-section max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg lg:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-4">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCLFHuqF2IuP5Q7Widg56p-MBapeJLQpYsMfx97eFFsXquX_2kjoQImP_RjhSET9pynq0AS7e-jtep4J17Ox9GKueZgApU82v4lFoZeFKwH5DtUscjbaK4gNXf9KWIl3xEKzCZi68R5_v7Qv0vQHSOooIboIyq3jN6CoEmLVaXbtkxcSOh7oUmTg_lxsxnYOFchP8FN3MQ1zaizjfWeE9HbYWIxH7KkYsHimpUsdf10Gm4Yu4ShUHY8" alt="Ketua STIKes Harmoni Medika Dr. dr. Ratna Sari Dewi, M.Kes." class="w-full max-w-xs mx-auto lg:max-w-none aspect-[3/4] object-cover rounded-md border border-light-outline-variant">
+        </div>
+        <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+          <span class="font-mono text-mono-sm text-light-secondary uppercase tracking-wider" data-design-text-token="mono-sm">SAMBUTAN PIMPINAN</span>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">
+            “Kualitas lulusan kesehatan lahir dari perpaduan ilmu yang kokoh dan pengalaman praktik klinik yang nyata.”
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+            Melalui portal resmi ini, kami memastikan seluruh sivitas akademika, orang tua, dan mitra rumah sakit memperoleh informasi yang transparan mengenai kurikulum, agenda akademik, serta kesiapan lahan praktik klinik di setiap program studi.
+          </p>
+          <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div>
+              <p class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Dr. dr. Ratna Sari Dewi, M.Kes.</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Ketua STIKes Harmoni Medika</p>
+            </div>
+            <a href="#prodi" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-4 py-2 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change self-start sm:self-auto">
+              <span data-design-text-token="label-lg">Visi &amp; Misi Institusi</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Program Studi & Fasilitas Unggulan -->
+    <section id="prodi" class="pb-12 lg:pb-section max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <div>
+            <span class="font-mono text-mono-sm text-light-secondary uppercase tracking-wider" data-design-text-token="mono-sm">AKADEMIK</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-md text-light-on-surface mt-1" data-design-text-token="headline-md">Program Studi Terakreditasi</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div>
+                <span class="font-mono text-mono-sm text-light-secondary">S1 · UNGGUL</span>
+                <h3 class="font-headline text-title-md text-light-on-surface mt-1">S1 Ilmu Keperawatan</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Fokus asuhan keperawatan medikal bedah, komunitas, dan riset klinik.</p>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">12 Lahan Mitra</span>
+            </div>
+
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div>
+                <span class="font-mono text-mono-sm text-light-secondary">PROFESI · UNGGUL</span>
+                <h3 class="font-headline text-title-md text-light-on-surface mt-1">Pendidikan Profesi Ners</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Rotasi stase klinik intensif selama 2 semester di RS pendidikan utama.</p>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">10 Lahan Mitra</span>
+            </div>
+
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div>
+                <span class="font-mono text-mono-sm text-light-secondary">D3 · BAIK SEKALI</span>
+                <h3 class="font-headline text-title-md text-light-on-surface mt-1">D3 Kebidanan</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Kompetensi asuhan kebidanan ibu, bayi baru lahir, dan kesehatan reproduksi.</p>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">8 Lahan Mitra</span>
+            </div>
+
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div>
+                <span class="font-mono text-mono-sm text-light-secondary">S1 · BAIK SEKALI</span>
+                <h3 class="font-headline text-title-md text-light-on-surface mt-1">S1 Farmasi Klinis</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Pelayanan kefarmasian rumah sakit, farmasi komunitas, dan formulasi obat.</p>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">6 Lahan Mitra</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="fasilitas" class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <div>
+            <span class="font-mono text-mono-sm text-light-secondary uppercase tracking-wider" data-design-text-token="mono-sm">SARANA &amp; PRASARANA</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-md text-light-on-surface mt-1" data-design-text-token="headline-md">Fasilitas Simulasi Klinik</h2>
+          </div>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA27S7PLiwBLq7_ig1Lj7aONEMiQv_GpgoCHlvdNOkENx3YjPk4Vn3ClZMyKYZixEgXfQpsufnrLD28y5QjFZ8khRwlBukAttH4HTGwjgpqqLEiLqexhMWPB_gD7ucWCE7bVTn5HHZGtsVLufKNK5LC-AEEPr2jru5fhKuD22w9qd-RopBoayxRP6QTQ0SxtAT1Ov8Pj9tRlI1b9n22th9OOa0GBe0LAerSeNuZ4J3VtJy9LO4eY80iKdNi4g" alt="Laboratorium OSCE dan Simulasi Klinik STIKes Harmoni Medika" class="w-full h-52 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-title-lg text-light-on-surface">Laboratorium OSCE &amp; Mini Hospital</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Dilengkapi 14 bilik uji kompetensi OSCE, manekin simulasi klinis interaktif, ruang bersalin simulasi, dan laboratorium farmakologi terpadu sebelum mahasiswa diterjunkan ke rumah sakit mitra.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimoni Alumni & Mitra -->
+    <section class="bg-light-surface-container-low border-t border-light-outline-variant py-12 lg:py-section">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+        <div class="mb-gutter-lg">
+          <span class="font-mono text-mono-sm text-light-secondary uppercase tracking-wider" data-design-text-token="mono-sm">TESTIMONI</span>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-md text-light-on-surface mt-1" data-design-text-token="headline-md">Suara Alumni &amp; Mitra Klinik</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <p class="font-body text-body-md text-light-on-surface text-pretty">
+              “Pembekalan di laboratorium OSCE dan penempatan rotasi di RSUD Dr. Soetomo membuat saya siap beradaptasi sejak hari pertama bertugas di unit perawatan intensif.”
+            </p>
+            <div class="flex items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCKWNvVhUMbHtYT6EIQ0l5cOYEh-GJJqgRC9C96uQuvvyYxr2yZnNRgt50PR_LCM8__l6xvMtC4vKdmC5L3_nUomAxhMFxhKOgM8Y1HtowuYTfIV0qwqJyxqGP1bYhHjHBRD0VJZJOD5lm7hb0-mc6FOKxwRc_vJ2Y_ckMZo3EPE0XD1TpCQ5B9e5spcATAZaXAZ0y7JeuK2NsICLWm3efCAIv2heJDhPHKc6EvjopUVbb5yB5GTLmD1w" alt="Ns. Ayu Wulandari, S.Kep." class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0">
+              <div>
+                <p class="font-headline text-title-md text-light-on-surface">Ns. Ayu Wulandari, S.Kep.</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Alumni Profesi Ners · Perawat ICU RS Mitra Harmoni</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <p class="font-body text-body-md text-light-on-surface text-pretty">
+              “Informasi lahan praktik yang terstruktur memudahkan mahasiswa farmasi dan pembimbing klinik menyelaraskan target kompetensi konseling obat pasien.”
+            </p>
+            <div class="flex items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4t_A1o2nBBnZqWz_1Z1NdOXCn9L0qTEZKbVOXDq3DO7Jf6q410neFiUx__sIpG581C2LSrtSBQF3gipBtvhFpJbZjbnD4aPRb7SoeLVV5Pv9tw0OrunRBY6A3iU37XpeY-2R7psJHk_uPdKbRedJnvTrsxYXgPUTL3Tp1JKGtQxHkp0SE82uwpuOItfVtd8CWpu6EAGDxDxyDwvuWPYy1qVSmsRMGcxh7Fm-u2Q09TJlBaKGxW_8DPg" alt="apt. Bagas Pratama, S.Farm." class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0">
+              <div>
+                <p class="font-headline text-title-md text-light-on-surface">apt. Bagas Pratama, S.Farm.</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Preceptor Klinik · Instalasi Farmasi RSUD Kota</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer dengan Tautan Sistem Informasi -->
+  <footer id="footer-tautan" class="bg-light-primary text-light-on-primary pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-xl pb-10 border-b border-light-on-primary/15">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md text-light-secondary-container" aria-hidden="true">local_hospital</span>
+            <span class="font-headline text-title-lg text-light-on-primary">STIKes Harmoni Medika</span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-primary-container max-w-sm">
+            Jl. Kesehatan Harmoni No. 48, Surabaya, Jawa Timur 60285 · Telp (031) 555-0194 · info@harmoni-medika.ac.id
+          </p>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-title-md text-light-on-primary">Informasi Publik</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-primary-container">
+            <li><a href="#sambutan" class="hover:text-light-on-primary">Visi, Misi &amp; Sambutan</a></li>
+            <li><a href="#prodi" class="hover:text-light-on-primary">Program Studi</a></li>
+            <li><a href="#lahan-praktik" class="hover:text-light-on-primary">Lahan Praktik Klinik</a></li>
+            <li><a href="#fasilitas" class="hover:text-light-on-primary">Fasilitas Kampus</a></li>
+            <li><a href="#berita" class="hover:text-light-on-primary">Berita &amp; Pengumuman</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-title-md text-light-on-primary">Tautan Sistem Informasi</h3>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xs font-body text-body-sm text-light-on-primary-container">
+            <li><a href="#footer-tautan" class="hover:text-light-on-primary inline-flex items-center gap-1">SIAKAD Kampus <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span></a></li>
+            <li><a href="#footer-tautan" class="hover:text-light-on-primary inline-flex items-center gap-1">PMB Online <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span></a></li>
+            <li><a href="#footer-tautan" class="hover:text-light-on-primary inline-flex items-center gap-1">E-Learning LMS <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span></a></li>
+            <li><a href="#footer-tautan" class="hover:text-light-on-primary inline-flex items-center gap-1">Perpustakaan Digital <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span></a></li>
+            <li><a href="#footer-tautan" class="hover:text-light-on-primary inline-flex items-center gap-1">Repository Ilmiah <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span></a></li>
+            <li><a href="#footer-tautan" class="hover:text-light-on-primary inline-flex items-center gap-1">Login Admin / Editor <span class="material-symbols-outlined text-body-sm" aria-hidden="true">login</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-gutter-sm font-body text-body-sm text-light-on-primary-container">
+        <p>© 2026 STIKes Harmoni Medika. Hak Cipta Dilindungi.</p>
+        <p class="font-mono text-mono-sm">Portal Institusi v1.0</p>
+      </div>
+    </div>
+  </footer>
+
+  <script data-stitch-original-script="2c72ab7a8c0895c6===../../images/hero_kampus_utama.jpg|||5afe22ee9d23abc1===../../images/berita_klinik_rs.jpg|||31d0fa9872554869===../../images/fasilitas_lab_osce.jpg">
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.hasAttribute('hidden');
+        if (isOpen) {
+          mobileMenu.setAttribute('hidden', '');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        } else {
+          mobileMenu.removeAttribute('hidden');
+          menuBtn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    }
+
+    // Hero slider
+    const heroSlides = [
+      {
+        eyebrow: 'TERAKREDITASI LAM-PTKes · TAHUN AKADEMIK 2026/2027',
+        title: 'Pendidikan Tinggi Kesehatan Berbasis Praktik Klinik Terpadu',
+        desc: 'Pusat informasi resmi akademik, berita kampus, dan sebaran lahan praktik klinik mitra bagi calon mahasiswa, mahasiswa aktif, orang tua, dan institusi kesehatan.',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrAhynkURpzJn_tdbbKOj6Rai2HPWkS_ABHFvDxA9BHITi_jJhr_nahXxsr4S9XXMUzEqQh3bbOfSGwzJUVBR0HAd-AV3cU5JGsq8E83WPw4m6geKAoxk-fRtzs43TTjgM_GPgK0Hm9FYG0Ui4ODW9jq7QIR7aYPW8JIygJX0iIH_pLiuH3Nl81NuHmkVVJxuis7X_ssyjeKj-ETQ0a0QwAJ6NPIuP5zQboB_08gSgJFi5R7Yn2Bz1nlJVw'
+      },
+      {
+        eyebrow: 'KEMITRAAN 24 RUMAH SAKIT & PUSKESMAS PENDIDIKAN',
+        title: 'Siap Terjun ke Lahan Praktik Klinik dengan Pembimbing Tersertifikasi',
+        desc: 'Setiap program studi memiliki jejaring rumah sakit tipe A, tipe B, RSIA, puskesmas, dan apotek pendidikan dengan kuota rotasi yang terukur.',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCYbj0iDEoyr9mnQI9RJj22-tgEdN8XGz72e0kExQgE_4l1VkGIoUJ5StTGbjV1dfFqHJpEdpQBTrNXHAVeOYatPw9zCxjKnNXWRi24H7hkR5qdZx-A4QdPDTYAszvTj87fuztvdZP_--wMcf11mA_it1lfKW69C8RFtMWWrWOSVo55ZGgkTfMPDc-AMzyq9D2JJJuINSvDV6HS0aDDhD3bsYwNFp9ClrUPJO9-P8rlnG90snRuCgbCPA'
+      },
+      {
+        eyebrow: 'FASILITAS SIMULASI & UJI KOMPETENSI NASIONAL',
+        title: 'Laboratorium OSCE & Mini Hospital Berstandar Layanan Modern',
+        desc: 'Mahasiswa berlatih keterampilan klinis secara intensif di 14 bilik simulasi sebelum memulai stase praktik di fasilitas kesehatan mitra.',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrA27S7PLiwBLq7_ig1Lj7aONEMiQv_GpgoCHlvdNOkENx3YjPk4Vn3ClZMyKYZixEgXfQpsufnrLD28y5QjFZ8khRwlBukAttH4HTGwjgpqqLEiLqexhMWPB_gD7ucWCE7bVTn5HHZGtsVLufKNK5LC-AEEPr2jru5fhKuD22w9qd-RopBoayxRP6QTQ0SxtAT1Ov8Pj9tRlI1b9n22th9OOa0GBe0LAerSeNuZ4J3VtJy9LO4eY80iKdNi4g'
+      }
+    ];
+    let currentSlide = 0;
+    const heroImg = document.getElementById('hero-image');
+    const heroEyebrow = document.getElementById('hero-eyebrow');
+    const heroTitle = document.getElementById('hero-title');
+    const heroDesc = document.getElementById('hero-desc');
+    const heroDots = document.querySelectorAll('.hero-dot');
+
+    function renderSlide(idx) {
+      currentSlide = (idx + heroSlides.length) % heroSlides.length;
+      const s = heroSlides[currentSlide];
+      if (heroImg) heroImg.src = s.img;
+      if (heroEyebrow) heroEyebrow.textContent = s.eyebrow;
+      if (heroTitle) heroTitle.textContent = s.title;
+      if (heroDesc) heroDesc.textContent = s.desc;
+      heroDots.forEach((dot, i) => {
+        if (i === currentSlide) {
+          dot.classList.remove('w-2.5', 'bg-light-on-primary/40');
+          dot.classList.add('w-8', 'bg-light-on-primary');
+        } else {
+          dot.classList.remove('w-8', 'bg-light-on-primary');
+          dot.classList.add('w-2.5', 'bg-light-on-primary/40');
+        }
+      });
+    }
+
+    document.getElementById('hero-prev')?.addEventListener('click', () => renderSlide(currentSlide - 1));
+    document.getElementById('hero-next')?.addEventListener('click', () => renderSlide(currentSlide + 1));
+    heroDots.forEach((dot) => {
+      dot.addEventListener('click', () => renderSlide(Number(dot.dataset.slide || 0)));
+    });
+
+    // Lahan Praktik Klinik Filter & Search + Expandable Detail
+    let activeProdi = 'semua';
+    const prodiTabs = document.querySelectorAll('.prodi-tab');
+    const searchInput = document.getElementById('practice-search');
+    const practiceCards = document.querySelectorAll('.practice-card');
+    const practiceEmpty = document.getElementById('practice-empty');
+    const siteCountLabel = document.getElementById('site-count-label');
+
+    function filterPracticeSites() {
+      const q = (searchInput?.value || '').trim().toLowerCase();
+      let visibleCount = 0;
+
+      practiceCards.forEach((card) => {
+        const prodis = (card.dataset.prodis || '').split(',');
+        const searchText = (card.dataset.search || '').toLowerCase() + ' ' + card.textContent.toLowerCase();
+        const matchProdi = activeProdi === 'semua' || prodis.includes(activeProdi);
+        const matchQuery = !q || searchText.includes(q);
+
+        if (matchProdi && matchQuery) {
+          card.removeAttribute('hidden');
+          visibleCount++;
+        } else {
+          card.setAttribute('hidden', '');
+        }
+      });
+
+      if (siteCountLabel) {
+        siteCountLabel.textContent = `Menampilkan ${visibleCount} dari 24 lahan praktik`;
+      }
+      if (practiceEmpty) {
+        if (visibleCount === 0) practiceEmpty.removeAttribute('hidden');
+        else practiceEmpty.setAttribute('hidden', '');
+      }
+    }
+
+    prodiTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        activeProdi = tab.dataset.prodi || 'semua';
+        prodiTabs.forEach((t) => {
+          const selected = t === tab;
+          t.setAttribute('aria-selected', selected ? 'true' : 'false');
+          if (selected) {
+            t.className = 'prodi-tab px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change';
+          } else {
+            t.className = 'prodi-tab px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary hover:text-light-primary font-label text-label-lg transition-colors duration-state-change';
+          }
+        });
+        filterPracticeSites();
+      });
+    });
+
+    searchInput?.addEventListener('input', filterPracticeSites);
+
+    document.querySelectorAll('.toggle-detail-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.practice-card');
+        const detail = card?.querySelector('.practice-detail');
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (!detail) return;
+        const isHidden = detail.classList.contains('hidden');
+        if (isHidden) {
+          detail.classList.remove('hidden');
+          if (icon) icon.textContent = 'expand_less';
+        } else {
+          detail.classList.add('hidden');
+          if (icon) icon.textContent = 'expand_more';
+        }
+      });
+    });
+  </script>
+
+
+</body></html>
