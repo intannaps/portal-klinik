@@ -44,7 +44,7 @@
         <div>
             <h2 class="font-display text-sm font-bold tracking-wide text-on-surface uppercase">Pengelola Portal</h2>
             <p class="mt-4 text-sm leading-6 text-on-surface-variant">Akses khusus editor dan admin untuk mengelola konten portal institusi.</p>
-            <a href="#" class="mt-4 inline-flex items-center gap-1.5 rounded bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary transition hover:bg-primary-container">
+            <a href="{{ auth()->check() ? route('admin.dashboard') : route('login') }}" class="mt-4 inline-flex items-center gap-1.5 rounded bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary transition hover:bg-primary-container">
                 <span class="material-symbols-outlined text-base" aria-hidden="true">lock</span>
                 Login Admin / Editor
             </a>
