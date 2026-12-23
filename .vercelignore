@@ -14,3 +14,6 @@ storage/framework/sessions
 storage/framework/views
 design
 docs
+# Front controller lokal saja: di Vercel, api/index.php yang mem-boot Laravel.
+# Tanpa baris ini public/index.php ikut menjadi aset statis di output directory.
+public/index.php
