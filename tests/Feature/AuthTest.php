@@ -52,6 +52,39 @@ class AuthTest extends TestCase
             ->assertStatus(429);
     }
 
+    public function test_editor_can_login_and_open_dashboard(): void
+    {
+        $editor = User::factory()->editor()->create(['password' => bcrypt('rahasia-editor')]);
+
+        $this->post('/login', ['email' => $editor->email, 'password' => 'rahasia-editor'])
+            ->assertRedirect(route('admin.dashboard'));
+
+        $this->assertAuthenticatedAs($editor);
+        $this->get(route('admin.dashboard'))->assertOk();
+    }
+
+    public function test_login_form_contains_csrf_token_and_uses_https_behind_https_proxy(): void
+    {
+        $response = $this->withHeader('X-Forwarded-Proto', 'https')->get('/login');
+
+        $response->assertOk()
+            ->assertSee('name="_token"', false)
+            ->assertSee('action="https://', false)
+            ->assertDontSee('action="http://', false);
+    }
+
+    public function test_login_persists_session_in_database_driver(): void
+    {
+        config(['session.driver' => 'database']);
+        $user = User::factory()->admin()->create(['password' => bcrypt('secret-password')]);
+
+        $this->post('/login', ['email' => $user->email, 'password' => 'secret-password'])
+            ->assertRedirect(route('admin.dashboard'));
+
+        $this->assertAuthenticatedAs($user);
+        $this->assertGreaterThan(0, \Illuminate\Support\Facades\DB::table('sessions')->count());
+    }
+
     public function test_guest_is_redirected_from_admin_to_login(): void
     {
         $this->get('/admin')->assertRedirect(route('login'));
