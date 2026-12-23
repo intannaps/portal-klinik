@@ -30,8 +30,8 @@ class Post extends Model
 
     public function scopePublished(Builder $query): Builder
     {
-        return $query->where('status', 'published')
-            ->where(fn (Builder $q) => $q->whereNull('published_at')->orWhere('published_at', '<=', now()));
+        // Status yang menentukan tampil di publik; published_at hanya tanggal tampil/urutan.
+        return $query->where('status', 'published');
     }
 
     public function scopeOfType(Builder $query, string $type): Builder

@@ -26,7 +26,7 @@ class NewsController extends Controller
             ->when($category === 'pengumuman', fn ($q) => $q->ofType('pengumuman'))
             ->when(isset($categoryMap[$category]) && $category !== 'pengumuman', fn ($q) => $q->where('category', $categoryMap[$category]))
             ->when($search !== '', fn ($q) => $q->where(fn ($w) => $w->whereLike('title', "%{$search}%")->orWhereLike('excerpt', "%{$search}%")))
-            ->orderByDesc('published_at')->orderByDesc('created_at')
+            ->orderByRaw('COALESCE(published_at, created_at) DESC')->orderByDesc('created_at')->orderByDesc('id')
             ->get()
             ->map(fn (Post $post) => $this->presentedPost($post))
             ->all();
@@ -52,7 +52,7 @@ class NewsController extends Controller
         $relatedPosts = Post::published()->with('author')
             ->where('slug', '!=', $slug)
             ->where('category', $post->category)
-            ->orderByDesc('published_at')->orderByDesc('created_at')
+            ->orderByRaw('COALESCE(published_at, created_at) DESC')->orderByDesc('created_at')->orderByDesc('id')
             ->take(3)->get()
             ->map(fn (Post $item) => $this->presentedPost($item))
             ->all();
@@ -61,7 +61,7 @@ class NewsController extends Controller
             $relatedPosts = Post::published()->with('author')
                 ->where('slug', '!=', $slug)
                 ->when($relatedPosts, fn ($q) => $q->whereNotIn('slug', array_column($relatedPosts, 'slug')))
-                ->orderByDesc('published_at')->orderByDesc('created_at')
+                ->orderByRaw('COALESCE(published_at, created_at) DESC')->orderByDesc('created_at')->orderByDesc('id')
                 ->take(3 - count($relatedPosts))->get()
                 ->map(fn (Post $item) => $this->presentedPost($item))
                 ->all() + $relatedPosts;

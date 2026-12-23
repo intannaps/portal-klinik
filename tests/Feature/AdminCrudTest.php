@@ -150,6 +150,26 @@ class AdminCrudTest extends TestCase
         $this->get('/register')->assertNotFound();
     }
 
+    public function test_published_post_with_future_published_at_is_shown_first_on_public_listing(): void
+    {
+        Post::factory()->published()->create([
+            'title' => 'Berita Lama',
+            'slug' => 'berita-lama',
+            'published_at' => now()->subDays(2),
+            'created_at' => now()->subDays(2),
+        ]);
+        Post::factory()->published()->announcement()->create([
+            'title' => 'Pengumuman Tes Masa Depan',
+            'slug' => 'pengumuman-tes-masa-depan',
+            'published_at' => now()->addYear(),
+            'created_at' => now(),
+        ]);
+
+        $this->get('/berita')->assertOk()->assertSeeInOrder(['Pengumuman Tes Masa Depan', 'Berita Lama']);
+        $this->get('/berita/pengumuman-tes-masa-depan')->assertOk()->assertSee('Pengumuman Tes Masa Depan');
+        $this->get('/berita?kategori=pengumuman')->assertOk()->assertSee('Pengumuman Tes Masa Depan');
+    }
+
     public function test_draft_post_is_not_shown_publicly(): void
     {
         Post::factory()->draft()->create(['slug' => 'berita-draf', 'title' => 'Berita Draf Rahasia']);
