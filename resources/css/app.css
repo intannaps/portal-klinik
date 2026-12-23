@@ -6,6 +6,46 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Manrope', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'Fragment Mono', ui-monospace, monospace;
+
+    --color-primary: #970046;
+    --color-primary-container: #be185d;
+    --color-on-primary: #ffffff;
+    --color-on-primary-container: #ffd5dd;
+    --color-secondary: #9b3f5b;
+    --color-on-secondary: #ffffff;
+    --color-secondary-container: #fe8fac;
+    --color-on-secondary-container: #782440;
+    --color-tertiary: #005824;
+    --color-tertiary-container: #007331;
+    --color-gold: #fde68a;
+    --color-on-gold: #422006;
+    --color-background: #fff8f7;
+    --color-surface: #fff8f7;
+    --color-surface-lowest: #ffffff;
+    --color-surface-low: #fff0f2;
+    --color-surface-mid: #ffe8ec;
+    --color-surface-high: #fce2e6;
+    --color-surface-highest: #f7dce0;
+    --color-on-surface: #26181b;
+    --color-on-surface-variant: #594046;
+    --color-outline: #8d7075;
+    --color-outline-variant: #e0bec4;
+
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.5rem;
+}
+
+@layer base {
+    body {
+        @apply bg-surface text-on-surface antialiased;
+    }
+
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        @apply inline-block shrink-0 align-middle select-none;
+    }
 }
