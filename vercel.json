@@ -1,6 +1,6 @@
 {
     "$schema": "https://openapi.vercel.sh/vercel.json",
-    "installCommand": "composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader && npm install",
+    "installCommand": "npm install",
     "buildCommand": "npm run build",
     "outputDirectory": "public",
     "functions": {
